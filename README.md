@@ -1,6 +1,6 @@
 # Examination Management Portal (EMP)
 
-A web-based Examination Management Portal developed using Flask, Flask-SQLAlchemy, SQLite, Jinja2 and Bootstrap. The application manages examination scheduling, student bookings, examiner evaluations and result publication.
+A web-based Examination Management Portal developed using Flask, Flask-SQLAlchemy, SQLite, Jinja2, and Bootstrap. The application manages examination scheduling, student bookings, examiner evaluations, and result publication.
 
 ## 1. Technologies Used
 
@@ -13,7 +13,7 @@ A web-based Examination Management Portal developed using Flask, Flask-SQLAlchem
 - Jinja2
 - Flask-Login
 
-## 2. User Roles
+## 2. User Roles and Features
 
 ### Admin
 - Admin login and dashboard
@@ -30,7 +30,7 @@ A web-based Examination Management Portal developed using Flask, Flask-SQLAlchem
 - Create examination slots
 - View booked students
 - Evaluate students using rubric-wise marks
-- Save evaluation and remarks
+- Save evaluations and remarks
 
 ### Student
 - Student registration and login
@@ -54,9 +54,6 @@ ExaminationManagementPortal/
 ├── reset_password.py
 ├── requirements.txt
 │
-├── instance/
-│   └── emp.db
-│
 ├── static/
 │   └── CSS and static files
 │
@@ -67,46 +64,48 @@ ExaminationManagementPortal/
 │   └── other HTML templates
 │
 ├── README.md
-└── venv/
+└── .gitignore
 ```
 
-*The database filename and template subfolders should be adjusted if they differ in your actual project.*
+*The structure above is illustrative. Keep only files and folders that actually exist in your project.*
 
 ## 4. Installation and Setup (Windows)
 
 Open PowerShell in the project directory.
 
-Create a virtual environment:
+### Step 1: Create a virtual environment
 
 ```powershell
 py -m venv venv
 ```
 
-Activate it:
+### Step 2: Activate the virtual environment
 
 ```powershell
 venv\Scripts\activate
 ```
 
-Install dependencies:
+### Step 3: Install dependencies
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-Initialize the database only when setting up a new installation:
+### Step 4: Initialize the database
 
 ```powershell
 python init_db.py
 ```
 
-Run the application:
+The SQLite database and tables are created programmatically using Flask-SQLAlchemy. Manual database creation is not required.
+
+### Step 5: Run the application
 
 ```powershell
 python app.py
 ```
 
-Open the application:
+Open the application in your browser:
 
 http://127.0.0.1:5000
 
@@ -114,14 +113,15 @@ http://127.0.0.1:5000
 
 - SQLite is used as the database.
 - Flask-SQLAlchemy handles database operations.
-- User passwords are stored as password hashes.
-- Database models include users, courses, examinations, rubrics, slots, bookings and evaluations.
+- Database tables are generated programmatically using SQLAlchemy models.
+- User passwords are stored as hashed values.
+- Database models manage users, courses, examinations, rubrics, slots, bookings, and evaluations.
 
-**Important:** Do not run database initialization scripts against an existing database without checking their behavior. Back up the database before making schema changes.
+**Important:** Run database initialization scripts only after checking their behavior. Back up existing data before making schema changes.
 
 ## 6. Security and Validation
 
-- Role-based access control for Admin, Examiner and Student.
+- Role-based access control for Admin, Examiner, and Student.
 - Password hashing.
 - Duplicate examination booking prevention.
 - Slot approval checks before student booking.
@@ -130,7 +130,7 @@ http://127.0.0.1:5000
 
 ## 7. Testing
 
-The following workflows have been tested manually:
+The following workflows are intended for application testing:
 
 - User registration and login.
 - Admin slot approval.
@@ -152,4 +152,4 @@ The following workflows have been tested manually:
 
 ## 9. Project Purpose
 
-The purpose of this project is to simplify examination administration by providing a centralized platform for examination scheduling, slot allocation, student registration, evaluation and result management.
+The purpose of this project is to simplify examination administration through a centralized platform for examination scheduling, slot allocation, student registration, evaluation, and result management.
