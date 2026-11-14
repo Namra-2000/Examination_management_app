@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard · EMP{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4"><div><h1 class="h2 mb-1">Admin dashboard</h1><p class="text-secondary mb-0">Manage the examination lifecycle.</p></div></div>
+<div class="row g-3 mb-4">
+{% for label, value in [('Courses', stats.courses), ('Examinations', stats.examinations), ('Examiners', stats.examiners), ('Students', stats.students), ('Slots', stats.slots), ('Bookings', stats.bookings), ('Pending examiners', stats.pending_examiners)] %}
+<div class="col-6 col-md-4 col-xl-3"><div class="card stat-card h-100"><div class="card-body"><div class="text-secondary small">{{ label }}</div><div class="display-6 fw-semibold">{{ value }}</div></div></div></div>
+{% endfor %}
+</div>
+<h2 class="h5">Management</h2>
+<div class="d-flex flex-wrap gap-2">
+<a class="btn btn-primary" href="{{ url_for('courses') }}">Manage courses</a>
+<a class="btn btn-primary" href="{{ url_for('examinations') }}">Manage examinations</a>
+<a class="btn btn-outline-primary" href="{{ url_for('rubrics') }}">Manage rubrics</a>
+<a class="btn btn-outline-primary" href="{{ url_for('manage_examiners') }}">Approve examiners</a>
+<a class="btn btn-outline-primary" href="{{ url_for('all_slots') }}">View all slots</a>
+<a class="btn btn-outline-primary" href="{{ url_for('all_bookings') }}">View all bookings</a>
+</div>
+{% endblock %}

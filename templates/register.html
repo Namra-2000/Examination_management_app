@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Register · EMP{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-7 col-lg-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h1 class="h3 mb-1">Create an Account</h1>
+
+                <p class="text-secondary mb-4">
+                    Examiners require Admin approval. Admin registration is disabled.
+                </p>
+
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="name">
+                            Full Name
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="name"
+                            name="name"
+                            required
+                            maxlength="120"
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="email">
+                            Email
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="email"
+                            name="email"
+                            type="email"
+                            required
+                            maxlength="120"
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="password">
+                            Password (at least 8 characters)
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="password"
+                            name="password"
+                            type="password"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="role">
+                            Register As
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="role"
+                            name="role"
+                            required
+                        >
+                            <option value="student">Student</option>
+                            <option value="examiner">Examiner</option>
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="department">
+                            Department (optional)
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="department"
+                            name="department"
+                            maxlength="120"
+                        >
+
+                    </div>
+
+                    <button
+                        class="btn btn-primary w-100"
+                        type="submit"
+                    >
+                        Register
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

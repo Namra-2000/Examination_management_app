@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Examiners · EMP{% endblock %}
+
+{% block content %}
+
+<h1 class="h2 mb-4">Examiner Accounts</h1>
+
+<div class="table-responsive">
+
+    <table class="table table-striped align-middle">
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for examiner in examiners %}
+
+            <tr>
+
+                <td>{{ examiner.name }}</td>
+
+                <td>{{ examiner.email }}</td>
+
+                <td>{{ examiner.department or '—' }}</td>
+
+                <td>{{ examiner.status|title }}</td>
+
+                <td>
+
+                    {% if examiner.status == 'pending' %}
+
+                    <!-- APPROVE EXAMINER -->
+                    <form
+                        method="POST"
+                        action="{{ url_for('set_examiner_status', user_id=examiner.id) }}"
+                    >
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="approve">
+
+                        <button type="submit" class="btn btn-sm btn-success">
+                            Approve
+                        </button>
+
+                    </form>
+
+                    {% elif examiner.status == 'active' %}
+
+                    <!-- DEACTIVATE EXAMINER -->
+                    <form
+                        method="POST"
+                        action="{{ url_for('set_examiner_status', user_id=examiner.id) }}"
+                    >
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="deactivate">
+
+                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                            Deactivate
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                    <!-- REACTIVATE EXAMINER -->
+                    <form
+                        method="POST"
+                        action="{{ url_for('set_examiner_status', user_id=examiner.id) }}"
+                    >
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="action" value="reactivate">
+
+                        <button type="submit" class="btn btn-sm btn-outline-primary">
+                            Reactivate
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5" class="text-secondary">
+                    No examiner accounts yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<a class="btn btn-outline-secondary" href="{{ url_for('admin_dashboard') }}">
+    Back to Dashboard
+</a>
+
+{% endblock %}

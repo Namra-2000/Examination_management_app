@@ -1,0 +1,160 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Find Examinations · EMP{% endblock %}
+
+{% block content %}
+
+<h1 class="h2 mb-3">Available Examinations</h1>
+
+<p class="text-secondary">
+    Browse examinations and book your preferred examination slot.
+</p>
+
+<!-- SEARCH FORM: GET REQUEST -->
+
+<form method="GET" class="row g-2 mb-4">
+
+    <div class="col-md-8">
+
+        <label class="visually-hidden" for="q">
+            Search examinations
+        </label>
+
+        <input
+            class="form-control"
+            id="q"
+            name="q"
+            value="{{ search }}"
+            placeholder="Search by examination name"
+        >
+
+    </div>
+
+    <div class="col-auto">
+
+        <button type="submit" class="btn btn-outline-primary">
+            Search
+        </button>
+
+    </div>
+
+    <div class="col-auto">
+
+        <a
+            href="{{ url_for('student_examinations') }}"
+            class="btn btn-outline-secondary"
+        >
+            Clear
+        </a>
+
+    </div>
+
+</form>
+
+<!-- AVAILABLE EXAMINATIONS TABLE -->
+
+<div class="table-responsive">
+
+    <table class="table table-striped table-hover align-middle">
+
+        <thead class="table-light">
+
+            <tr>
+                <th>Examination</th>
+                <th>Course</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Available Seats</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for slot in slots %}
+
+            <tr>
+
+                <td>{{ slot.examination.name }}</td>
+
+                <td>{{ slot.examination.course.code }}</td>
+
+                <td>{{ slot.examination.exam_type }}</td>
+
+                <td>
+                    {{ slot.exam_date.strftime('%d-%m-%Y') }}
+                </td>
+
+                <td>
+                    {{ slot.start_time.strftime('%I:%M %p') }}
+                    –
+                    {{ slot.end_time.strftime('%I:%M %p') }}
+                </td>
+
+                <td>
+                    <span class="badge bg-success">
+                        {{ slot.available_seats }}
+                    </span>
+                </td>
+
+                <td>
+
+                    {% if slot.available_seats > 0 %}
+
+                    <!-- BOOK EXAMINATION SLOT -->
+                    <form
+                        method="POST"
+                        action="{{ url_for('book_slot', slot_id=slot.id) }}"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="btn btn-sm btn-primary"
+                        >
+                            Book Slot
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                    <button
+                        class="btn btn-sm btn-secondary"
+                        disabled
+                    >
+                        Full
+                    </button>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="7" class="text-center text-secondary py-4">
+                    No available examination slots found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
+```

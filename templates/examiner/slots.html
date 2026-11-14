@@ -1,0 +1,195 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}My Slots · EMP{% endblock %}
+
+{% block content %}
+
+<h1 class="h2 mb-4">My Examination Slots</h1>
+
+<!-- CREATE SLOT FORM -->
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h2 class="h5">Create a Slot</h2>
+
+        <p class="small text-secondary">
+            Only examinations currently in Slot Creation status can be selected.
+        </p>
+
+        <form method="POST" class="row g-3">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="col-md-6">
+
+                <label class="form-label" for="examination_id">
+                    Examination
+                </label>
+
+                <select
+                    class="form-select"
+                    id="examination_id"
+                    name="examination_id"
+                    required
+                >
+                    {% for exam in exams %}
+                    <option value="{{ exam.id }}">
+                        {{ exam.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label" for="exam_date">
+                    Date
+                </label>
+
+                <input
+                    class="form-control"
+                    id="exam_date"
+                    name="exam_date"
+                    type="date"
+                    required
+                >
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label class="form-label" for="start_time">
+                    Start Time
+                </label>
+
+                <input
+                    class="form-control"
+                    id="start_time"
+                    name="start_time"
+                    type="time"
+                    required
+                >
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label class="form-label" for="end_time">
+                    End Time
+                </label>
+
+                <input
+                    class="form-control"
+                    id="end_time"
+                    name="end_time"
+                    type="time"
+                    required
+                >
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label class="form-label" for="capacity">
+                    Capacity
+                </label>
+
+                <input
+                    class="form-control"
+                    id="capacity"
+                    name="capacity"
+                    type="number"
+                    min="1"
+                    value="1"
+                    required
+                >
+
+            </div>
+
+            <div class="col-12">
+
+                <button type="submit" class="btn btn-primary">
+                    Create Slot
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- MY SLOTS TABLE -->
+
+<div class="table-responsive">
+
+    <table class="table table-striped align-middle">
+
+        <thead>
+            <tr>
+                <th>Examination</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Capacity</th>
+                <th>Available</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for slot in slots %}
+
+            <tr>
+
+                <td>{{ slot.examination.name }}</td>
+
+                <td>{{ slot.exam_date }}</td>
+
+                <td>
+                    {{ slot.start_time.strftime('%H:%M') }}
+                    –
+                    {{ slot.end_time.strftime('%H:%M') }}
+                </td>
+
+                <td>{{ slot.capacity }}</td>
+
+                <td>{{ slot.available_seats }}</td>
+
+                <td>{{ slot.status|title }}</td>
+
+                <td>
+                    <a
+                        class="btn btn-sm btn-outline-primary"
+                        href="{{ url_for('examiner_slot_students', slot_id=slot.id) }}"
+                    >
+                        View Students
+                    </a>
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="7" class="text-secondary">
+                    No slots created yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
+```

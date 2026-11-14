@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Published Results · EMP{% endblock %}
+{% block content %}<h1 class="h2">Published results</h1><div class="table-responsive"><table class="table table-striped"><thead><tr><th>Examination</th><th>Date</th><th>Marks</th><th>Maximum marks</th><th>Remarks</th></tr></thead><tbody>{% for booking in bookings %}<tr><td>{{ booking.slot.examination.name }}</td><td>{{ booking.slot.exam_date }}</td><td>{{ booking.evaluation.total_marks }}</td><td>{{ booking.slot.examination.maximum_marks }}</td><td>{{ booking.evaluation.remarks or '—' }}</td></tr>{% else %}<tr><td colspan="5">No published results are available yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

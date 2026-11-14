@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Examiner Dashboard · EMP{% endblock %}
+{% block content %}
+<h1 class="h2">Examiner dashboard</h1>
+<p class="text-secondary">Welcome, {{ current_user.name }}.</p>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><div class="text-secondary small">Your slots</div><div class="display-6">{{ slots|length }}</div></div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><div class="text-secondary small">Pending evaluations</div><div class="display-6">{{ pending }}</div></div></div></div>
+</div>
+<a class="btn btn-primary" href="{{ url_for('examiner_slots') }}">Manage examination slots</a>
+<h2 class="h5 mt-4">Your slots</h2>
+<div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Examination</th><th>Date</th><th>Time</th><th>Seats</th><th></th></tr></thead><tbody>
+{% for slot in slots %}<tr><td>{{ slot.examination.name }}</td><td>{{ slot.exam_date }}</td><td>{{ slot.start_time.strftime('%H:%M') }}–{{ slot.end_time.strftime('%H:%M') }}</td><td>{{ slot.available_seats }} / {{ slot.capacity }}</td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('examiner_slot_students', slot_id=slot.id) }}">Students</a></td></tr>{% else %}<tr><td colspan="5" class="text-secondary">No slots created yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

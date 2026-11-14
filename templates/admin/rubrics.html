@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Rubrics · EMP{% endblock %}
+
+{% block content %}
+
+<h1 class="h2 mb-4">Examination Rubrics</h1>
+
+<!-- ADD RUBRIC FORM -->
+<div class="card mb-4">
+    <div class="card-body">
+
+        <form method="POST" class="row g-3">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="col-md-6">
+                <label class="form-label" for="examination_id">
+                    Examination
+                </label>
+
+                <select
+                    class="form-select"
+                    id="examination_id"
+                    name="examination_id"
+                    required
+                >
+                    {% for exam in exams %}
+                    <option value="{{ exam.id }}">
+                        {{ exam.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label" for="criterion_name">
+                    Criterion
+                </label>
+
+                <input
+                    class="form-control"
+                    id="criterion_name"
+                    name="criterion_name"
+                    required
+                >
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label" for="maximum_marks">
+                    Maximum Marks
+                </label>
+
+                <input
+                    class="form-control"
+                    id="maximum_marks"
+                    name="maximum_marks"
+                    type="number"
+                    min="0.1"
+                    step="0.1"
+                    required
+                >
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label" for="weightage">
+                    Weightage
+                </label>
+
+                <input
+                    class="form-control"
+                    id="weightage"
+                    name="weightage"
+                    type="number"
+                    min="0.1"
+                    step="0.1"
+                    value="1"
+                    required
+                >
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label" for="description">
+                    Description
+                </label>
+
+                <input
+                    class="form-control"
+                    id="description"
+                    name="description"
+                >
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">
+                    Add Criterion
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- RUBRIC TABLE -->
+<div class="table-responsive">
+
+    <table class="table table-striped align-middle">
+
+        <thead>
+            <tr>
+                <th>Examination</th>
+                <th>Criterion</th>
+                <th>Max Marks</th>
+                <th>Weightage</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for rubric in rubrics %}
+
+            <tr>
+                <td>{{ rubric.examination.name }}</td>
+                <td>{{ rubric.criterion_name }}</td>
+                <td>{{ rubric.maximum_marks }}</td>
+                <td>{{ rubric.weightage }}</td>
+                <td>{{ rubric.description or '—' }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5" class="text-secondary">
+                    No rubric criteria yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

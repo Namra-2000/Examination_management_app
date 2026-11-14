@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Course Management · EMP{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h1 class="h2 mb-4">Course Management</h1>
+
+    <!-- ADD COURSE -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h2 class="h5 mb-0">Add New Course</h2>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" action="{{ url_for('courses') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+                        <label class="form-label">Course Code</label>
+                        <input
+                            type="text"
+                            name="code"
+                            class="form-control"
+                            placeholder="Example: CS101"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Course Name</label>
+                        <input
+                            type="text"
+                            name="name"
+                            class="form-control"
+                            placeholder="Enter course name"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-md-5">
+                        <label class="form-label">Description</label>
+                        <input
+                            type="text"
+                            name="description"
+                            class="form-control"
+                            placeholder="Enter course description"
+                        >
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i>
+                            Create Course
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- COURSE LIST -->
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h2 class="h5 mb-0">All Courses</h2>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-striped table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th style="min-width: 250px;">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for course in courses %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ course.code }}</strong>
+                            </td>
+
+                            <td>{{ course.name }}</td>
+
+                            <td>{{ course.description or '—' }}</td>
+
+                            <td>
+                                {% if course.status == "active" %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Inactive</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <!-- EDIT -->
+                                    <a
+                                        href="{{ url_for('edit_course', course_id=course.id) }}"
+                                        class="btn btn-sm btn-outline-primary"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <!-- TOGGLE STATUS -->
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('course_status', course_id=course.id) }}"
+                                    >
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-sm btn-outline-secondary"
+                                        >
+                                            {% if course.status == "active" %}
+                                                Deactivate
+                                            {% else %}
+                                                Activate
+                                            {% endif %}
+                                        </button>
+
+                                    </form>
+
+                                    <!-- DELETE -->
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('delete_course', course_id=course.id) }}"
+                                    >
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                No courses available. Please add a course.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

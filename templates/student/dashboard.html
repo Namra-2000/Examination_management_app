@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard · EMP{% endblock %}
+
+{% block content %}
+
+<h1 class="h2 mb-2">Student Dashboard</h1>
+
+<p class="text-secondary">
+    Welcome, {{ current_user.name }}.
+</p>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+
+    <a
+        class="btn btn-primary"
+        href="{{ url_for('student_examinations') }}"
+    >
+        Find Examinations and Book Slots
+    </a>
+
+    <a
+        class="btn btn-outline-primary"
+        href="{{ url_for('student_results') }}"
+    >
+        Published Results
+    </a>
+
+</div>
+
+<h2 class="h5 mb-3">Your Booking History</h2>
+
+<div class="table-responsive">
+
+    <table class="table table-striped align-middle">
+
+        <thead>
+            <tr>
+                <th>Examination</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for booking in bookings %}
+
+            <tr>
+
+                <td>{{ booking.slot.examination.name }}</td>
+
+                <td>{{ booking.slot.exam_date }}</td>
+
+                <td>
+                    {{ booking.slot.start_time.strftime('%H:%M') }}
+                </td>
+
+                <td>{{ booking.status|title }}</td>
+
+                <td>
+
+                    {% if booking.status == 'booked' %}
+
+                    <!-- CANCEL BOOKING -->
+                    <form
+                        method="POST"
+                        action="{{ url_for('cancel_booking', booking_id=booking.id) }}"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <button
+                            class="btn btn-sm btn-outline-danger"
+                            type="submit"
+                        >
+                            Cancel
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5" class="text-secondary">
+                    You have no bookings yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

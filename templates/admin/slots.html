@@ -1,0 +1,160 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}All Slots · EMP{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-3">
+
+    <h1 class="h2 mb-4">Examination Slot Management</h1>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Examination</th>
+                    <th>Examiner</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Capacity</th>
+                    <th>Booked</th>
+                    <th>Available Seats</th>
+                    <th>Seat Status</th>
+                    <th>Approval Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for slot in slots %}
+
+                <tr>
+
+                    <td>{{ slot.examination.name }}</td>
+
+                    <td>{{ slot.examiner.name }}</td>
+
+                    <td>{{ slot.exam_date.strftime('%d-%m-%Y') }}</td>
+
+                    <td>
+                        {{ slot.start_time.strftime('%H:%M') }}
+                        –
+                        {{ slot.end_time.strftime('%H:%M') }}
+                    </td>
+
+                    <td>{{ slot.capacity }}</td>
+
+                    <td>{{ slot.booked_count }}</td>
+
+                    <td>{{ slot.available_seats }}</td>
+
+                    <td>
+                        {% if slot.available_seats > 0 %}
+                            <span class="badge bg-success">Available</span>
+                        {% else %}
+                            <span class="badge bg-danger">Full</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if slot.approval_status == "approved" %}
+                            <span class="badge bg-success">Approved</span>
+                        {% elif slot.approval_status == "rejected" %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        {% if slot.approval_status != "approved" %}
+
+                            <!-- APPROVE SLOT -->
+                            <form
+                                method="POST"
+                                action="{{ url_for('approve_slot', slot_id=slot.id) }}"
+                                class="mb-2"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="action"
+                                    value="approve"
+                                >
+
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Approve
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                        {% if slot.approval_status != "rejected"
+                              and slot.booked_count == 0 %}
+
+                            <!-- REJECT SLOT -->
+                            <form
+                                method="POST"
+                                action="{{ url_for('approve_slot', slot_id=slot.id) }}"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="action"
+                                    value="reject"
+                                >
+
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Reject
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                        {% if slot.booked_count > 0 %}
+                            <small class="text-muted">Has bookings</small>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="10" class="text-center py-4">
+                        No examination slots available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+```

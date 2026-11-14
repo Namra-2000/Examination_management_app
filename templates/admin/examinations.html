@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}Examinations · EMP{% endblock %}
+
+{% block content %}
+
+<h1 class="h2 mb-4">Examination Management</h1>
+
+<!-- CREATE EXAMINATION -->
+
+<div class="card mb-4 shadow-sm">
+
+    <div class="card-body">
+
+        <h2 class="h5 mb-3">Create Examination</h2>
+
+        <form method="POST" class="row g-3">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="col-md-6">
+
+                <label class="form-label" for="name">
+                    Examination Name
+                </label>
+
+                <input
+                    class="form-control"
+                    id="name"
+                    name="name"
+                    required
+                >
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label" for="course_id">
+                    Course
+                </label>
+
+                <select
+                    class="form-select"
+                    id="course_id"
+                    name="course_id"
+                    required
+                >
+
+                    <option value="">Select Course</option>
+
+                    {% for course in courses %}
+                    <option value="{{ course.id }}">
+                        {{ course.code }} — {{ course.name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label class="form-label" for="exam_type">
+                    Type
+                </label>
+
+                <select
+                    class="form-select"
+                    id="exam_type"
+                    name="exam_type"
+                    required
+                >
+                    <option value="Viva">Viva</option>
+                    <option value="Practical">Practical</option>
+                    <option value="Project Demo">Project Demo</option>
+                    <option value="Assessment">Assessment</option>
+                </select>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label class="form-label" for="duration_minutes">
+                    Duration (minutes)
+                </label>
+
+                <input
+                    class="form-control"
+                    id="duration_minutes"
+                    name="duration_minutes"
+                    type="number"
+                    min="1"
+                    value="30"
+                    required
+                >
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label class="form-label" for="maximum_marks">
+                    Maximum Marks
+                </label>
+
+                <input
+                    class="form-control"
+                    id="maximum_marks"
+                    name="maximum_marks"
+                    type="number"
+                    min="1"
+                    value="100"
+                    required
+                >
+
+            </div>
+
+            <div class="col-12">
+
+                <button type="submit" class="btn btn-primary">
+                    Create Examination
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- EXAMINATION LIST -->
+
+<div class="table-responsive">
+
+    <table class="table table-striped align-middle">
+
+        <thead class="table-light">
+
+            <tr>
+                <th>Examination</th>
+                <th>Course</th>
+                <th>Type</th>
+                <th>Marks</th>
+                <th>Status</th>
+                <th>Set Status</th>
+                <th>Results</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for exam in examinations %}
+
+            <tr>
+
+                <td>{{ exam.name }}</td>
+
+                <td>{{ exam.course.code }}</td>
+
+                <td>{{ exam.exam_type }}</td>
+
+                <td>{{ exam.maximum_marks }}</td>
+
+                <td>
+                    {{ exam.status|replace('_', ' ')|title }}
+                </td>
+
+                <!-- UPDATE EXAMINATION STATUS -->
+
+                <td>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('examination_status', exam_id=exam.id) }}"
+                        class="d-flex gap-2"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <select
+                            class="form-select form-select-sm"
+                            name="status"
+                            required
+                        >
+
+                            {% for status in [
+                                'draft',
+                                'slot_creation',
+                                'booking_open',
+                                'closed',
+                                'completed'
+                            ] %}
+
+                            <option
+                                value="{{ status }}"
+                                {% if exam.status == status %}selected{% endif %}
+                            >
+                                {{ status|replace('_', ' ')|title }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <button
+                            type="submit"
+                            class="btn btn-sm btn-outline-primary"
+                        >
+                            Update
+                        </button>
+
+                    </form>
+
+                </td>
+
+                <!-- PUBLISH RESULTS -->
+
+                <td>
+
+                    {% if exam.results_published %}
+
+                        <span class="badge bg-success">
+                            Published
+                        </span>
+
+                    {% else %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('publish_results', exam_id=exam.id) }}"
+                        >
+
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <button
+                                type="submit"
+                                class="btn btn-sm btn-success"
+                            >
+                                Publish Results
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="7" class="text-center text-secondary py-4">
+                    No examinations created yet.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
